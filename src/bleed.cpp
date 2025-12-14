@@ -1,7 +1,7 @@
 #include <bleed.h>
 #include <iostream>
 
-int main(){
+int WinMain(){
 	bleed::core::main_window window_ = bleed::core::main_window({
 			"Hello World Window",
 			800,

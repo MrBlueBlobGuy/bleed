@@ -1,6 +1,6 @@
 #pragma once
 #include "core/window.h"
-#include "GLFW/glfw3.h"
+#include "pch.h"
 #include "spdlog/spdlog.h"
 
 namespace bleed::core {
@@ -10,7 +10,7 @@ namespace bleed::core {
 		~main_window() override;
 		void poll_events() override;
 		void update() override;
-		void on_start() override;
+		auto on_start() -> void override;
 		GLFWwindow* get_glfw_window() const;
 	private:
 		GLFWwindow* glfw_window_ = nullptr;

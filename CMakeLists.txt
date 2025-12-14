@@ -10,18 +10,20 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_subdirectory(external/GLFW)
 add_subdirectory(external/spdlog)
 add_subdirectory(external/GLAD)
+add_subdirectory(external/glm)
 
 # Executable
-add_executable(BLEED
+add_executable(BLEED WIN32
  "src/bleed.cpp"
  "bleed.h" "pch.h" "pch.cpp"
  "src/include/core/window.h" "src/window.cpp" 
  "src/include/core/main_window.h"  "src/main_window.cpp" 
  "src/include/core/GLFW_callbacks.h" "src/GLFW_callbacks.cpp" 
- "src/include/bleed.h")
+ "src/include/bleed.h" "src/include/core/shader.h" "src/shader.cpp" "src/include/core/VBO.h" "src/include/core/VAO.h" "src/VAO.cpp" "src/VBO.cpp" "src/include/core/stb_image.h")
 
 target_precompile_headers(BLEED INTERFACE pch.h)
 target_include_directories(BLEED PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/external/GLAD/include")
+target_include_directories(BLEED PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/external/glm")
 
 target_include_directories(BLEED PRIVATE "./" "src/include/")
 
