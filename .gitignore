@@ -1,0 +1,7 @@
+build/
+external/
+out/
+
+.vs/
+*.slnx
+*.sln
